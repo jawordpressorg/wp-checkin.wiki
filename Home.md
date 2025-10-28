@@ -30,6 +30,34 @@ WP CheckinはすべてのWordCamp主催者が無料で利用可能です。現�
     * それでも見つからなかったら、チケット一覧ページで検索してください。WordCampサイトのデータとの突合も必要かもしれません。
     * 例外的な参加者（チケットが見つからない）などのために、専用のヘルプデスクなどを用意しておくと、受付待機列が伸びません。
 
+## 受付の流れ
+
+通常はフロントでQRコードをスキャンしてチェックインを行います。  
+ただし、チケット情報に不備がある場合はヘルプデスクへ案内します。
+
+### 図：受付とヘルプデスクの動線
+
+```mermaid
+flowchart LR
+    subgraph FRONT["フロント受付（2〜3名）"]
+        A[来場者] --> B[QRコードスキャン]
+        B --> C{チケット情報OK?}
+        C -->|はい| D[チェックイン完了]
+        C -->|いいえ| E[ヘルプデスクへ案内]
+    end
+
+    subgraph HELP["ヘルプデスク"]
+        E --> F[本人確認・再検索]
+        F -->|確認できた| G[手動チェックイン]
+        F -->|確認できず| H[対応記録・案内終了]
+    end
+
+    style FRONT fill:#eef,stroke:#66f,stroke-width:2px
+    style HELP fill:#fee,stroke:#f66,stroke-width:2px
+```
+
+※イレギュラー対応は1名以上のスタッフを想定。
+
 ## スクリーンショット
 
 <img width="770" height="706" alt="Jietu20251028-154128" src="https://github.com/user-attachments/assets/769b2bda-e6b8-4ed4-b9d1-599da3c9ace3" />
